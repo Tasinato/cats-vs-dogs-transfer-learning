@@ -8,14 +8,14 @@ A VGG16 pré-treinada no ImageNet com a base congelada acertou **980 das 1.000 i
 
 ## Vale a pena treinar todas as camadas?
 
-O Transfer Learning reaproveita características visuais aprendidas em outro conjunto de imagens. No modelo B, a VGG16 extrai essas características e apenas o classificador aprende a distinguir gatos e cães. No modelo D, todas as camadas podem mudar desde a primeira época.
+O Transfer Learning reaproveita características visuais aprendidas em outro conjunto de imagens. No modelo B (Feature Extraction), a VGG16 extrai essas características e apenas o classificador aprende a distinguir gatos e cães. No modelo D (Full Fine-Tuning), o treinamento ajusta os pesos de todas as camadas desde a primeira época.
 
 | Modelo | Acurácia | Macro-F1 | Gatos classificados como cães | Cães classificados como gatos | Treino |
 |---|---:|---:|---:|---:|---:|
 | A · CNN do zero | 70,80% | 70,80% | 144 | 148 | 187,7 s |
-| **B · VGG16 congelada** | **98,00%** | **98,00%** | **13** | **7** | **248,8 s** |
+| **B · VGG16 — Feature Extraction** | **98,00%** | **98,00%** | **13** | **7** | **248,8 s** |
 | C · VGG16 do zero | 53,50% | 51,85% | 325 | 140 | 292,6 s |
-| D · VGG16 com ajuste integral | 96,40% | 96,40% | 23 | 13 | 718,9 s |
+| D · VGG16 — Full Fine-Tuning | 96,40% | 96,40% | 23 | 13 | 718,9 s |
 
 O macro-F1 dá o mesmo peso ao F1 de cada classe. No CSV, cão é a classe positiva. Assim, FP conta gatos classificados como cães e FN conta cães classificados como gatos.
 
