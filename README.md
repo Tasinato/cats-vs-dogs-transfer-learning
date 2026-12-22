@@ -8,7 +8,10 @@ A VGG16 pré-treinada no ImageNet com a base congelada acertou **980 das 1.000 i
 
 ## Vale a pena treinar todas as camadas?
 
-O Transfer Learning reaproveita características visuais aprendidas em outro conjunto de imagens. No modelo B (Feature Extraction), a VGG16 extrai essas características e apenas o classificador aprende a distinguir gatos e cães. No modelo D (Full Fine-Tuning), o treinamento ajusta os pesos de todas as camadas desde a primeira época.
+Os modelos B e D usam **Transfer Learning**. Ambos partem dos pesos que a VGG16 aprendeu no ImageNet. A diferença está em quais pesos o treinamento pode atualizar.
+
+- **Feature Extraction (modelo B) — base convolucional congelada.** A VGG16 extrai características visuais, como bordas e texturas, sem alterar os pesos da base. Apenas o classificador aprende a usar essas características para distinguir gatos de cães.
+- **Full Fine-Tuning (modelo D) — todas as camadas treináveis.** Desde a primeira época, o treinamento ajusta tanto os pesos da base convolucional quanto os do classificador. Assim, a rede também pode adaptar as características que extrai das imagens.
 
 | Modelo | Acurácia | Macro-F1 | Gatos classificados como cães | Cães classificados como gatos | Treino |
 |---|---:|---:|---:|---:|---:|
